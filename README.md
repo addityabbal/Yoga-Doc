@@ -22,6 +22,7 @@ This repo is the open-source version: a Vite app that calls Claude Haiku 4.5 fro
 ### Why this stack?
 
 - **Live demo: An Astro route on Cloudflare Workers calling Llama 3.3 70B on Workers AI.** No third-party API key is involved.
+- **Open-source version: A Vite app that calls Claude Haiku 4.5 straight from the browser with the visitor's own Anthropic key, deployed to GitHub Pages.** It's a static site on GitHub Pages, so there's no server to hide a key on. Each visitor's own key stays in their browser, keeps mine out of the repo, and keeps the bill with the person using it.
 
 ### Which database, and why?
 
@@ -31,4 +32,14 @@ This repo is the open-source version: a Vite app that calls Claude Haiku 4.5 fro
 
 - **Fixed body zones, not free text.** The prompt is built on the server, so visitors can't inject instructions.
 - **A daily cap of 70 requests.** The PDF RAG demo shares the same free 10,000 Workers AI neurons a day, so both were capped lower when it launched.
+- **A body map and three poses per answer.** People in pain know where it hurts, not what to call it, so a tap is faster and more accurate than typing, and fixed zones keep the prompt on the server. Three poses gives a choice without turning quick relief into a routine to plan.
+- **Beginner-only poses, a stop-if-sharp-pain line and a not-medical-advice note on every result.** It touches health, and the model can't examine anyone. Limiting it to beginner poses with a stop rule trades advanced guidance for a worst case of a gentle stretch.
+
+### What AI did, and what I decided
+
+Claude Code wrote the code, and every commit is co-authored with it. My part was the problem, the fixed-zone design that blocks prompt injection, the safety rules, and the guards that keep a public AI demo inside a free budget.
+
+### What I'd change
+
+- Measure whether it helps: a one-tap 'did this ease it?' after each answer, counted in the existing D1 log. I'd also have a yoga teacher review the poses per zone, and have the model pick from that reviewed set instead of writing poses freely.
 <!-- how-i-built-it:end -->
